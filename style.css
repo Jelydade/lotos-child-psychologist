@@ -1835,3 +1835,15 @@ a,button,summary { -webkit-tap-highlight-color:transparent; }
 @media(min-width:741px) and (max-width:900px) {
  #about.support-band::before { inset-inline:-8px; }
 }
+
+/* Isolate answer painting from the illustration and SVG animation. */
+.accordion-panel { overflow:hidden; overflow:clip; height:0; }
+.accordion-content { display:flow-root; }
+@media (hover:none) {
+ .animated-lotus,.display-lotus,.footer-lotus { transform:translateZ(0); }
+ .animated-lotus .petal { transform-box:view-box; backface-visibility:hidden; }
+ .header .brand,.lotus-bloom,.contact-footer .brand { touch-action:manipulation; }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .animated-lotus .petal { transition-duration:800ms,800ms; transition-timing-function:cubic-bezier(.22,.61,.36,1),ease; }
+}

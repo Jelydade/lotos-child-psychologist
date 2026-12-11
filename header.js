@@ -56,7 +56,7 @@ for (const link of navigationLinks) {
 const logo = header.querySelector('.brand');
 let bloomTimer;
 
-logo.addEventListener('pointerdown', () => {
+logo.addEventListener('click', () => {
   clearTimeout(bloomTimer);
   logo.classList.add('is-blooming');
   bloomTimer = setTimeout(() => logo.classList.remove('is-blooming'), 1500);
