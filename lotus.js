@@ -1,8 +1,8 @@
 const bloomButton = document.querySelector('.lotus-bloom');
 let displayBloomTimer;
 
-bloomButton.addEventListener('click', () => {
+bloomButton.addEventListener('pointerdown', () => {
   clearTimeout(displayBloomTimer);
   bloomButton.classList.add('is-blooming');
-  displayBloomTimer = setTimeout(() => bloomButton.classList.remove('is-blooming'), 900);
+  displayBloomTimer = setTimeout(() => bloomButton.classList.remove('is-blooming'), 1500);
 });
