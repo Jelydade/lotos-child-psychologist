@@ -51,3 +51,19 @@ document.querySelectorAll('#approach details, #meeting details, #pricing details
     animation.onfinish = finish;
   });
 });
+
+// Match an illustration even when the editor changes the card order.
+function openLinkedTopic(){
+  const topics=['topic-school','topic-confidence','topic-safety'];
+  const index=topics.indexOf(location.hash.slice(1));
+  if(index<0)return;
+  const card=document.querySelector('#approach .topic-illustration-'+(index+1))?.closest('details');
+  if(!card){document.getElementById('approach')?.scrollIntoView();return;}
+  card.id=topics[index];
+  const summary=card.querySelector('summary');
+  if(summary.getAttribute('aria-expanded')!=='true')summary.click();
+  summary.focus({preventScroll:true});
+  card.scrollIntoView({block:'start',behavior:'instant'});
+}
+window.addEventListener('hashchange',openLinkedTopic);
+window.addEventListener('load',openLinkedTopic);

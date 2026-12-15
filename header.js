@@ -34,23 +34,28 @@ header.addEventListener('keydown', (event) => {
 
 mobileLayout.addEventListener('change', closeMenu);
 
-const navigationLinks = [...navigation.querySelectorAll('a')];
-const sectionObserver = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    for (const link of navigationLinks) {
-      if (link.hash === '#' + entry.target.id) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    }
-  }
-}, { rootMargin: '-15% 0px -65% 0px' });
+const sectionLinks = new Map();
+for (const link of navigation.querySelectorAll('a[href^="#"]:not(.home-link)')) {
+  const section = document.getElementById(link.hash.slice(1));
+  if (section) sectionLinks.set(section, link);
+}
 
-for (const link of navigationLinks) {
-  const target = link.hash ? document.querySelector(link.hash) : null;
-  if (target && link.pathname === location.pathname) sectionObserver.observe(target);
+if (sectionLinks.size) {
+  let observer;
+  function observeSections() {
+    observer?.disconnect();
+    // Track a narrow strip below the sticky header, in viewport pixels.
+    const top = Math.min(innerHeight - 1, Math.max(105, Math.round(innerHeight * 0.3)));
+    const bottom = innerHeight - top - 1;
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        sectionLinks.get(entry.target).classList.toggle('current-section', entry.isIntersecting);
+      }
+    }, { rootMargin: `-${top}px 0px -${bottom}px 0px` });
+    for (const section of sectionLinks.keys()) observer.observe(section);
+  }
+  observeSections();
+  window.addEventListener('resize', observeSections);
 }
 
 const logo = header.querySelector('.brand');
