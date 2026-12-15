@@ -226,7 +226,7 @@ section[id] { scroll-margin-top: 110px; }
 .psychologist-principles article > span { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e2e8d7; color: #65745a; }
 .psychologist-principles h3 { font-size: 1rem; margin-bottom: 6px; }
 .psychologist-principles p { margin: 0; color: #69745e; font-size: .95rem; }
-.psychologist-education { border-block: 1px solid var(--line); }
+
 .psychologist-education p { font-size: .9rem; color: #69745e; }
 @media(max-width:740px) { .psychologist-layout { grid-template-columns: 1fr; } .psychologist-profile { max-width: 430px; width: 100%; } .psychologist-photo-placeholder { min-height: 240px; } }
 
@@ -1786,10 +1786,19 @@ a,button,summary { -webkit-tap-highlight-color:transparent; }
 }
 
 /* Compact, tactile mobile menu and centered footer on both pages. */
-.contact-footer { flex-direction:column; justify-content:center; text-align:center; }
+.contact-footer { padding-block:16px; gap:12px; text-align:center; }
 .contact-footer .brand { justify-content:center; }
-.contact-footer p { width:100%; text-align:center; }
+.contact-footer p { text-align:center; }
 .contact-footer nav { justify-content:center; }
+@media(max-width:940px) {
+  .contact-footer { flex-direction:column; justify-content:center; gap:8px; padding-block:14px; }
+  .contact-footer nav { padding-top:0; border-top:0; }
+}
+@media(max-width:360px) {
+  .contact-footer nav { gap:5px; }
+  .contact-footer nav a { padding-inline:8px; }
+  .contact-footer nav .footer-top { padding-left:8px; gap:5px; }
+}
 @media(max-width:900px) {
  .header .menu-toggle {
    width:44px; height:44px; padding:0; border-radius:14px;
@@ -1965,4 +1974,28 @@ a,button,summary { -webkit-tap-highlight-color:transparent; }
 
 @media (prefers-reduced-motion:no-preference) {
   #about-page .about-focus-links a.is-pressed::after {transition-duration:100ms}
+}
+
+@media (max-width: 374px) {
+  .header .brand > span { font-size: clamp(11px, 3.45vw, 13px); }
+}
+#psychologist .psychologist-copy h3.psychologist-lead { margin:0 0 16px; font-weight:400; text-wrap:balance; }
+#psychologist .psychologist-copy p { margin:0 0 10px; text-wrap:pretty; }
+#about-page .psychologist-education h2 {margin:0 0 14px; white-space:normal; text-wrap:balance; font: 1.4rem/1.3 var(--font-display);}
+#about-page .psychologist-education ul {margin:0; padding-left:1.2em; font-size:.94rem; line-height:1.55;}
+#about-page .psychologist-education li {padding:4px 0 4px 4px;}
+#about-page .psychologist-education li::marker {color:#73865e;}
+#about-page .psychologist-education p {margin:14px 0; padding:14px; border-radius:12px; background:#f9f9f1; color:#48593f;}
+
+.about-page-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.about-page-body > .contact-footer { margin-top: auto; margin-bottom: 12px; }
+
+@media (max-width:740px) {
+  .lotus-circle { transform:none; border-radius:50%; }
+  .lotus-circle .display-lotus { transform:none; }
 }
