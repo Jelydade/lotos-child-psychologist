@@ -1999,3 +1999,7 @@ a,button,summary { -webkit-tap-highlight-color:transparent; }
   .lotus-circle { transform:none; border-radius:50%; }
   .lotus-circle .display-lotus { transform:none; }
 }
+
+@media (max-width:740px) {
+  #about-page .psychologist-education h2 { text-align:center; }
+}
