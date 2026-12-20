@@ -1,6 +1,6 @@
 // Animate only the answer panel. The illustration and summary keep their layout.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-document.querySelectorAll('#approach details, #meeting details, #pricing details, #faq details').forEach((card, index) => {
+document.querySelectorAll('#meeting details, #pricing details, #faq details').forEach((card, index) => {
   const summary = card.querySelector('summary');
   const panel = document.createElement('div');
   const content = document.createElement('div');
@@ -57,12 +57,9 @@ function openLinkedTopic(){
   const topics=['topic-school','topic-confidence','topic-safety'];
   const index=topics.indexOf(location.hash.slice(1));
   if(index<0)return;
-  const card=document.querySelector('#approach .topic-illustration-'+(index+1))?.closest('details');
+  const card=document.querySelector('#approach .topic-illustration-'+(index+1))?.closest('.topic-card');
   if(!card){document.getElementById('approach')?.scrollIntoView();return;}
   card.id=topics[index];
-  const summary=card.querySelector('summary');
-  if(summary.getAttribute('aria-expanded')!=='true')summary.click();
-  summary.focus({preventScroll:true});
   card.scrollIntoView({block:'start',behavior:'instant'});
 }
 window.addEventListener('hashchange',openLinkedTopic);
