@@ -42,6 +42,21 @@ for (const link of navigation.querySelectorAll('a[href^="#"]:not(.home-link)')) 
 
 if (sectionLinks.size) {
   let observer;
+  let activeSection;
+  let atEnd = false;
+  const last = document.querySelector('main > section:last-child');
+  function highlightSection() {
+    const current = atEnd && sectionLinks.has(last) ? last : activeSection;
+    for (const [section, link] of sectionLinks) {
+      link.classList.toggle('current-section', section === current);
+    }
+  }
+  // The last section may never reach the observation strip on tall screens.
+  const footer = document.querySelector('.contact-footer');
+  if (footer) new IntersectionObserver(([entry]) => {
+    atEnd = entry.intersectionRatio >= 1;
+    highlightSection();
+  }, {threshold:1}).observe(footer);
   function observeSections() {
     observer?.disconnect();
     // Track a narrow strip below the sticky header, in viewport pixels.
@@ -49,8 +64,10 @@ if (sectionLinks.size) {
     const bottom = innerHeight - top - 1;
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        sectionLinks.get(entry.target).classList.toggle('current-section', entry.isIntersecting);
+        if (entry.isIntersecting) activeSection = entry.target;
+        else if (activeSection === entry.target) activeSection = null;
       }
+      highlightSection();
     }, { rootMargin: `-${top}px 0px -${bottom}px 0px` });
     for (const section of sectionLinks.keys()) observer.observe(section);
   }

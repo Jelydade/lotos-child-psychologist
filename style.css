@@ -395,8 +395,9 @@ textarea { caret-color:var(--action); }
 .psychologist-principles article > span { display:none; }
 .support-steps { gap:0; }
 .support-steps li { background:transparent; border:0; border-radius:0; padding:12px 24px; }
-.support-steps li:first-child { padding-left:0; }
-.support-steps li + li { border-left:1px solid #bdc9ad; }
+.support-steps > li + li { border-left:1px solid #bdc9ad; }
+.support-steps > li:nth-child(4n+1) { border-left:0; padding-left:0; }
+.support-steps > li:nth-child(n+5) { border-top:1px solid #bdc9ad; }
 .consultation-route { gap:0 32px; }
 .consultation-route > li,.consultation-route > li:nth-child(2),.consultation-route > li:nth-child(3) { border:0; border-top:1px solid var(--line); border-radius:0; background:transparent; padding:26px 0; }
 .route-number { font-variant-numeric:tabular-nums; background:transparent; border:1px solid #c1ccaf; }
@@ -420,7 +421,7 @@ textarea { caret-color:var(--action); }
   .topic-card { padding-inline:4px; }
   .topic-card summary { min-height:100px; }
   .support-steps li { padding:18px 12px; }
-  .support-steps li:first-child { padding-left:12px; }
+  .support-steps > li:nth-child(4n+1) { padding-left:12px; }
   .support-steps li + li { border-left:0; }
   .support-steps li:nth-child(even) { border-left:1px solid #bdc9ad; }
   .support-steps li:nth-child(n+3) { border-top:1px solid #bdc9ad; }
@@ -1189,7 +1190,7 @@ section[id] { scroll-margin-top:0; }
   display:block;
   width:100%;
   height:100%;
-  background-image:url("topic-scenes-v2.jpg");
+  background-image:url("topic-scenes-v2.webp");
   background-repeat:no-repeat;
   background-size:300% auto;
   background-position:inherit;
@@ -1235,7 +1236,7 @@ section[id] { scroll-margin-top:0; }
   content:"";
   position:absolute;
   inset:0;
-  background-image:url("topic-scenes-v2.jpg");
+  background-image:url("topic-scenes-v2.webp");
   background-repeat:no-repeat;
   background-size:300% auto;
   background-position:inherit;
@@ -1439,6 +1440,9 @@ section[id] { scroll-margin-top:0; }
   #about .support-steps { grid-template-rows:auto auto auto auto; row-gap:0; }
   #about .support-step { grid-row:span 4; grid-template-rows:subgrid; }
   #about .support-explanation.support-highlight { min-height:0; margin-bottom:0; padding:12px; }
+  /* Keep short stages in later rows aligned with the standard two-line quote and four-line note. */
+  #about .support-steps:has(> li:nth-child(5)) .support-step > p:not(.support-explanation) { min-height:2lh; }
+  #about .support-steps:has(> li:nth-child(5)) .support-highlight { min-height:calc(4lh + 24px); }
   #about .section { padding-bottom:26px; }
 }
 
@@ -1460,7 +1464,7 @@ section[id] { scroll-margin-top:0; }
   color:#3e5530;
   font-weight:500;
 }
-#psychologist .about-button span {
+#psychologist .about-button > span[aria-hidden="true"] {
   display:grid;
   place-items:center;
   width:36px;
@@ -1474,15 +1478,15 @@ section[id] { scroll-margin-top:0; }
   background:#d5e0c3;
   border-color:#647f4e;
 }
-#psychologist .about-button:hover span { background:#3f572e; transform:rotate(45deg); }
-#psychologist .about-button:active span { transform:rotate(45deg) scale(.92); }
+#psychologist .about-button:hover > span[aria-hidden="true"] { background:#3f572e; transform:rotate(45deg); }
+#psychologist .about-button:active > span[aria-hidden="true"] { transform:rotate(45deg) scale(.92); }
 @media(prefers-reduced-motion:no-preference) {
-  #psychologist .about-button span {
+  #psychologist .about-button > span[aria-hidden="true"] {
     transition:background-color 240ms ease,transform 360ms cubic-bezier(.22,1,.36,1);
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  #psychologist .about-button:hover span,#psychologist .about-button:active span { transform:none; }
+  #psychologist .about-button:hover > span[aria-hidden="true"],#psychologist .about-button:active > span[aria-hidden="true"] { transform:none; }
 }
 
 @media(hover:hover) {
@@ -1528,7 +1532,7 @@ section[id] { scroll-margin-top:0; }
 }
 .consultation-symbol { color:#6d8259; flex:0 0 40px; }
 .consultation-symbol svg { display:block; fill:transparent; }
-#meeting .consultation-route > li > div:last-child { min-width:0; }
+#meeting .consultation-route > li > div:last-child { flex:1; min-width:0; }
 #meeting .consultation-route details { border-color:#d5ddc8; }
 #meeting .consultation-route summary { min-height:32px; }
 #meeting .consultation-route > li.is-highlighted { background:#fffef7; border-color:#b7c8a4; }
@@ -1586,9 +1590,9 @@ section[id] { scroll-margin-top:0; }
 #pricing .pricing-card.is-highlighted { background:#fffef7; border-color:#a6ba8f; }
 #pricing .pricing-card.is-highlighted .pricing-icon { fill:#dce7cd; color:#4f6c39; }
 #pricing .pricing-card .button { display:inline-flex; align-items:center; gap:20px; padding:7px 7px 7px 18px; border:1px solid #879a70; background:#e2e9d5; color:#3e5530; }
-#pricing .pricing-card .button span { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#536842; color:#fffdf5; }
+#pricing .pricing-card .button > span[aria-hidden="true"] { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#536842; color:#fffdf5; }
 #pricing .pricing-card .button:hover { background:#d5e0c3; }
-#pricing .pricing-card .button:hover span { transform:rotate(45deg); }
+#pricing .pricing-card .button:hover > span[aria-hidden="true"] { transform:rotate(45deg); }
 #pricing .pricing-conditions summary { min-height:40px; }
 @media(hover:hover) {
  #pricing .pricing-card:hover { background:#fffef7; border-color:#a6ba8f; }
@@ -1596,10 +1600,10 @@ section[id] { scroll-margin-top:0; }
 }
 @media(prefers-reduced-motion:no-preference) {
  #pricing .pricing-card,.pricing-icon { transition:background-color 380ms ease,border-color 380ms ease,fill 380ms ease,color 380ms ease; }
- #pricing .pricing-card .button span { transition:transform 360ms ease; }
+ #pricing .pricing-card .button > span[aria-hidden="true"] { transition:transform 360ms ease; }
 }
 @media(prefers-reduced-motion:reduce) {
- #pricing .pricing-card .button:hover span { transform:none; }
+ #pricing .pricing-card .button:hover > span[aria-hidden="true"] { transform:none; }
 }
 
 #pricing .pricing-icon { align-self:center; }
@@ -1893,7 +1897,7 @@ a,button,summary { -webkit-tap-highlight-color:transparent; }
 #about-page .psychologist-principles p {color:#505f48}
 #about-page .about-dialogue-content blockquote {margin-bottom:14px;text-wrap:pretty}
 #about-page .about-focus-links a {grid-template-columns:74px 1fr 1.4fr auto;padding:14px 8px;gap:20px}
-#about-page .about-focus-links a::before {content:'';width:74px;aspect-ratio:1;border-radius:50%;background:url(topic-scenes-v2.jpg) left center/300% auto}
+#about-page .about-focus-links a::before {content:'';width:74px;aspect-ratio:1;border-radius:50%;background:url(topic-scenes-v2.webp) left center/300% auto}
 #about-page .about-focus-links a:nth-child(2)::before {background-position:center}
 #about-page .about-focus-links a:nth-child(3)::before {background-position:right center}
 #about-page .about-focus-links a>span:last-child {font-size:1.3rem}
@@ -2046,7 +2050,7 @@ a,button,summary { -webkit-tap-highlight-color:transparent; }
 #approach .topic-body ul { margin:0; }
 #approach .topic-body li { align-content:center; }
 @media (min-width:741px) {
-  #approach .topic-card .topic-body { flex:1; display:grid; }
+  #approach .topic-card .topic-body { flex:1; display:grid; align-content:start; }
   @supports (grid-template-rows:subgrid) {
     #approach .topic-cards:not(:has(ul:empty, li:last-child:not(:nth-child(4)))) > article {
       display:grid;
@@ -2062,3 +2066,57 @@ a,button,summary { -webkit-tap-highlight-color:transparent; }
     }
   }
 }
+
+#psychologist .psychologist-name {text-align:center;width:100%}
+#meeting .consultations-heading,#pricing .pricing-heading {display:block;text-align:center}
+#meeting #consultations-title,#pricing #pricing-title {max-width:none;text-wrap:balance;margin-inline:auto}
+#pricing #pricing-title {font-size:clamp(18px,1.66vw,20px);line-height:1.45;white-space:normal}
+#services {margin-block:16px;padding-block:30px;border:0}
+#services h2 {margin-bottom:20px}
+.services table {width:100%;border-spacing:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fffdf6;text-align:left}
+.services th,.services td {padding:18px;font-size:1rem}
+.services thead th {color:#506245;background:#e4ead9;font-size:.79rem;letter-spacing:.045em;text-transform:uppercase}
+.services tbody th {font-weight:600}
+.services small {display:block;color:#59684e;font-weight:400;margin-top:3px}
+.services tr+tr>* {border-top:1px solid var(--line)}
+.services td:last-child,.services thead th:last-child {text-align:right}
+.services td:last-child {font-weight:750;color:#435936;white-space:nowrap}
+#booking #contact-title {font-size:clamp(23px,3.55vw,42px);max-width:none;white-space:normal}
+.contact-steps {padding-left:1.2em;margin:16px 0}
+.contact-steps li+li {margin-top:7px}
+.contact-steps li::marker {color:#627953}
+#booking .contact-tile,#booking .contact-pending {text-decoration:none;color:inherit;overflow-wrap:anywhere}
+#booking .contact-pending {font-size:1rem;font-weight:650}
+@media(max-width:740px){
+ .contact-phone:has(a.additionalPhone){display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start}
+ .contact-phone a.additionalPhone{grid-column:2}
+}
+#booking .contact-tile p {font-size:.84rem}
+#booking .contact-tile {min-width:0;padding:24px 10px}
+#booking .contact-tile div {max-width:100%}
+#about-page .values h2 {font-size:clamp(22px,2.1vw,28px);margin:0 0 14px}
+.values dl {padding:16px 20px;background:#faf9f2;border-radius:14px;margin:18px 0 24px}
+.values dt {font-weight:700}
+.values dd {margin:2px 0 0;font-style:italic;color:#526249}
+.values dd+dt {margin-top:12px}
+@media(min-width:1121px) and (max-width:1200px) {
+ .header {column-gap:8px}
+ .header nav a {padding-inline:8px}
+}
+@media(min-width:901px) and (max-width:1120px) {
+ .header .brand {max-width:166px;line-height:1.15}
+ .header nav a {padding-inline:6px;font-size:.73rem}
+ .header {column-gap:6px;padding-inline:10px}
+}
+@media(max-width:800px){
+ .services thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .services table,.services tbody {display:block}
+ .services tr {display:grid;grid-template-columns:1fr 1fr auto;align-items:center}
+ .services tbody th {grid-column:1/-1;background:#e4ead9;text-align:left;padding:14px}
+ .services tbody td {font-size:.875rem;padding:14px 9px;border:0}
+ #about-page .values h2 {text-align:center}
+}
+#services h2,.values h2 {font:400 1.4rem/1.3 var(--font-display);letter-spacing:-.02em}
+#services h2 {font-size:clamp(28px,4vw,46px)}
+#pricing #pricing-title {font-size:clamp(17px,1.52vw,18px);letter-spacing:-.02em}
+#psychologist .psychologist-name p {text-align:center}
