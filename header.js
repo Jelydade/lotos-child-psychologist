@@ -6,33 +6,40 @@ const mobileLayout = window.matchMedia('(max-width: 900px)');
 menuToggle.hidden = false;
 header.classList.add('has-menu');
 
-function closeMenu() {
-  menuToggle.setAttribute('aria-expanded', 'false');
-  header.classList.remove('menu-open');
+function setMenuOpen(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  header.classList.toggle('menu-open', open);
 }
 
-menuToggle.addEventListener('click', () => {
+menuToggle.addEventListener('click', (event) => {
   const opening = menuToggle.getAttribute('aria-expanded') !== 'true';
-  menuToggle.setAttribute('aria-expanded', String(opening));
-  header.classList.toggle('menu-open', opening);
-});
-
-navigation.addEventListener('click', (event) => {
-  if (event.target.closest('a')) closeMenu();
+  setMenuOpen(opening);
+  // The navigation precedes its toggle in the tab order.
+  if (opening && event.detail === 0) navigation.querySelector('a')?.focus();
 });
 
 document.addEventListener('click', (event) => {
-  if (!header.contains(event.target)) closeMenu();
+  if (!header.contains(event.target) || event.target.closest('a')) setMenuOpen(false);
 });
 
 header.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && header.classList.contains('menu-open')) {
-    closeMenu();
+    setMenuOpen(false);
     menuToggle.focus();
   }
 });
 
-mobileLayout.addEventListener('change', closeMenu);
+mobileLayout.addEventListener('change', () => setMenuOpen(false));
+
+// Edited menu labels can wrap. Reserve the collapsed header's actual height
+// for fragment jumps, without counting the expanded mobile navigation.
+function measureHeader() {
+  if (header.classList.contains('menu-open')) return;
+  const top = parseFloat(getComputedStyle(header).top) || 0;
+  document.documentElement.style.setProperty('--header-clearance', (top + header.offsetHeight + 10) + 'px');
+}
+measureHeader();
+new ResizeObserver(measureHeader).observe(header);
 
 const sectionLinks = new Map();
 for (const link of navigation.querySelectorAll('a[href^="#"]:not(.home-link)')) {
@@ -75,11 +82,14 @@ if (sectionLinks.size) {
   window.addEventListener('resize', observeSections);
 }
 
-const logo = header.querySelector('.brand');
-let bloomTimer;
+// Shared by the header, footer and each visible copy of the first section.
+function bindLotusBloom(button) {
+  let timer;
+  button.addEventListener('click', () => {
+    clearTimeout(timer);
+    button.classList.add('is-blooming');
+    timer = setTimeout(() => button.classList.remove('is-blooming'), 1500);
+  });
+}
 
-logo.addEventListener('click', () => {
-  clearTimeout(bloomTimer);
-  logo.classList.add('is-blooming');
-  bloomTimer = setTimeout(() => logo.classList.remove('is-blooming'), 1500);
-});
+header.querySelectorAll('.brand').forEach(bindLotusBloom);

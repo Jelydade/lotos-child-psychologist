@@ -1,7 +1,1 @@
-const footerLogo = document.querySelector('.contact-footer .brand');
-let footerBloomTimer;
-footerLogo.addEventListener('click', () => {
-  clearTimeout(footerBloomTimer);
-  footerLogo.classList.add('is-blooming');
-  footerBloomTimer = setTimeout(() => footerLogo.classList.remove('is-blooming'), 1500);
-});
+document.querySelectorAll('.contact-footer .brand').forEach(bindLotusBloom);

@@ -1,4 +1,4 @@
-const stepSelector = '#about .support-step, #meeting .consultation-route > li, #pricing .pricing-card, #about-page .psychologist-principles article';
+const stepSelector = '.support-step, .consultation-route > li, .pricing-card, #about-page .psychologist-principles article';
 const touchLayout = window.matchMedia('(hover: none)');
 const supportSteps = [...document.querySelectorAll(stepSelector)];
 

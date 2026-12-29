@@ -1,4 +1,4 @@
-document.querySelectorAll('#meeting .consultation-route > li').forEach((card) => {
+document.querySelectorAll('.consultation-route > li').forEach((card) => {
   const summary = card.querySelector('summary');
   if (!summary) return;
 

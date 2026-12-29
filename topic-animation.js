@@ -1,7 +1,8 @@
 // Animate only the answer panel. The illustration and summary keep their layout.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-document.querySelectorAll('#meeting details, #pricing details, #faq details').forEach((card, index) => {
+document.querySelectorAll('.consultations details, .pricing-section details, .questions-section details').forEach((card, index) => {
   const summary = card.querySelector('summary');
+  if (!summary) return;
   const panel = document.createElement('div');
   const content = document.createElement('div');
   panel.className = 'accordion-panel';
@@ -12,6 +13,7 @@ document.querySelectorAll('#meeting details, #pricing details, #faq details').fo
   card.append(panel);
   summary.setAttribute('aria-controls', panel.id);
   let opening = card.open;
+  if (opening) panel.style.height = 'auto';
   let animation;
   let fade;
   let revision = 0;
@@ -22,6 +24,7 @@ document.querySelectorAll('#meeting details, #pricing details, #faq details').fo
   };
   reflect();
   summary.addEventListener('click', (event) => {
+    if (event.target.closest('a, button')) return;
     event.preventDefault();
     const token = ++revision;
     const height = card.open ? panel.getBoundingClientRect().height : 0;
